@@ -1,5 +1,13 @@
 # Three ideas
 
+Why these three: "not making effective observations at junctions" is the number
+one reason people fail the driving test in Great Britain
+([DVSA, April 2024 to March 2025](https://www.gov.uk/government/publications/top-10-reasons-for-failing-the-driving-test/top-10-reasons-for-failing-the-driving-test-in-great-britain)).
+DVSA's own examples of that fault include entering a roundabout with a vehicle
+approaching from the right, misjudging the speed of an approaching vehicle, and
+looking too late. Ideas 1 and 2 train exactly those. Idea 3 connects the app to
+the learner's real lessons.
+
 I have not found a driving app that does any of these, but I have not searched
 exhaustively.
 
@@ -11,17 +19,16 @@ head. The app then marks the looking, not the knowledge: did you look right
 early enough, did you look again just before moving, did you move your head to
 see round the windscreen pillar.
 
-**The problem it solves.** Not looking properly at junctions is the most common
-reason for failing the UK driving test (DVSA's published list). Learners know
-the rule. What they lack is the habit, and watching a video does not build a
-habit. Doing it does.
+**The problem it solves.** Learners know they must look right. What they lack
+is the habit and the timing, and watching a video builds neither. Doing it
+does.
 
 **How I would build it.** MediaPipe Face Landmarker runs in the browser and
 gives the head's angle about 30 times a second. Nothing leaves the phone. Feed
-that angle into the camera's yaw instead of the scripted head turn (a small
-turn of the head becomes a larger turn of the view, since the screen is in
-front of you). The timeline already knows when the other car is visible and
-when the learner moves off, so scoring is a comparison of two timelines.
+that angle into the camera instead of the scripted head turn (a small turn of
+the head becomes a larger turn of the view, since the screen stays in front of
+you). The timeline already knows when the other car is visible and when the
+learner moves off, so scoring is a comparison of two timelines.
 
 ## 2. "Go or wait?" A trainer for judging gaps
 
@@ -34,7 +41,7 @@ have been. The gaps get harder as the learner gets better.
 **The problem it solves.** Judging the speed and distance of an approaching car
 is learned only by repetition, and a lesson offers a handful of roundabout
 entries an hour. Learners err both ways: they pull out too close, or they wait
-too long, which is also a fault in the test.
+too long, which is also marked in the test.
 
 **How I would build it.** The same engine. Replace the single blue car with a
 generator that emits cars with random speeds and gaps. For each tap, compute
