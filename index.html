@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e1116" />
+    <title>UK roundabout: the driver's seat</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #0e1116;
+        color: #fff;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #app {
+        position: relative;
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      #view {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      #view canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #fade {
+        position: absolute;
+        inset: 0;
+        background: #000;
+        opacity: 1;
+        pointer-events: none;
+      }
+      #view.paused::after {
+        content: 'Paused';
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(10, 12, 16, 0.72);
+        font-size: 13px;
+      }
+      #caption {
+        position: absolute;
+        left: 50%;
+        top: max(12px, env(safe-area-inset-top));
+        transform: translateX(-50%);
+        box-sizing: border-box;
+        width: max-content;
+        max-width: min(92vw, 640px);
+        margin: 0;
+        padding: 8px 16px;
+        border-radius: 10px;
+        background: rgba(10, 12, 16, 0.72);
+        font-size: clamp(14px, 2.2vw, 18px);
+        line-height: 1.35;
+        text-align: center;
+        pointer-events: none;
+      }
+      /* Upright phone: a landscape window on the road, with the caption underneath.
+         A tall, narrow picture could not show the road to the right and the road ahead together. */
+      @media (orientation: portrait) {
+        #view {
+          flex: none;
+          height: 66.7vw;
+        }
+        #caption {
+          position: static;
+          transform: none;
+          align-self: center;
+          min-height: 4.2em;
+          margin: 18px 0 0;
+          background: none;
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <div id="view"><div id="fade"></div></div>
+      <p id="caption" aria-live="polite"></p>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
